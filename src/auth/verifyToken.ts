@@ -1,12 +1,14 @@
 import { normalizeToken } from "../utils/normalizeToken";
 
+const MINIMUM_TOKEN_LENGTH = 8;
+
 /**
  * Validates whether the provided token is non-empty and meets minimum format requirements.
  */
 export function verifyToken(token: string): boolean {
-  const normalized = normalizeToken(token);
-  if (!normalized) {
+  if (typeof token !== "string" || token.length < MINIMUM_TOKEN_LENGTH) {
     return false;
   }
-  return normalized.length >= 8;
+  const normalized = normalizeToken(token);
+  return normalized.length >= MINIMUM_TOKEN_LENGTH;
 }
