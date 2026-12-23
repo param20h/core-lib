@@ -1,9 +1,9 @@
 import { normalizeToken } from "../utils/normalizeToken";
 
 /**
- * Validates whether the provided token is non-empty and meets minimum format requirements.
+ * Internal token verification helper (unexported from public package contract).
  */
-export function verifyToken(token: string): boolean {
+export function internalVerifyToken(token: string): boolean {
   const normalized = normalizeToken(token);
   if (!normalized) {
     return false;
